@@ -45,12 +45,8 @@ void Map::InitializeTiles()
 
 bool Map::IsValidPosition(const Position& Pos) const
 {
-	return	Pos.X >= 0 &&
-		Pos.X < MapWidth &&
-		Pos.Y >= 0 &&
-		Pos.Y < MapHeight;
+	return	Pos.X >= 0 && Pos.X < MapWidth && Pos.Y >= 0 && Pos.Y < MapHeight;
 }			// 유효한 범위면 true 반환
-
 
 
 bool Map::IsWall(const Position& Pos) const
@@ -109,7 +105,7 @@ void Map::PrintMap(const Position& InPlayerPosition, const std::vector<Monster>&
 			}
 
 			bool HasMonster = false;
-
+			Direction MonsterDirection = Direction::Up;
 			// 몬스터 출력
 			for (const Monster& CurrentMonster : InMonsters)
 			{
@@ -118,17 +114,35 @@ void Map::PrintMap(const Position& InPlayerPosition, const std::vector<Monster>&
 				if (CurrentMonster.GetIsAlive() && x == MonsterPosition.X && y == MonsterPosition.Y)
 				{
 					HasMonster = true;
+					MonsterDirection = CurrentMonster.GetDirection();
 					break;
 				}
 			}
 
 			if (HasMonster)
 			{
-				printf("▲ ");
+				switch (MonsterDirection)
+				{
+				case Direction::Up:
+					printf("▲ ");
+					break;
+
+				case Direction::Down:
+					printf("▼ ");
+					break;
+
+				case Direction::Left:
+					printf("◀ ");
+					break;
+
+				case Direction::Right:
+					printf("▶ ");
+					break;
+				}
 			}
 			else if (Tiles[y * MapWidth + x] == TilesType::Wall)
 			{
-				printf("■ ");
+				printf("= ");
 			}
 
 			else

@@ -31,4 +31,3 @@ public:
 	bool IsWall(const Position& InPosition) const;
 	void PrintMap(const Position& InPlayerPosition,const vector<Monster>& InMonsters , const vector<Projectile>& InProjectiles) const;
 };
-

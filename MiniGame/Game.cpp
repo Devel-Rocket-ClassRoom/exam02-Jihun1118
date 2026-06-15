@@ -8,29 +8,41 @@ using namespace std;
 
 Game::Game()
 {
+
 }
 
 void Game::Run()
 {
-
-	while (IsRunning)
+	while (true)
 	{
+		Reset();
+
+		while (IsRunning)
+		{
+			system("cls");
+			Render();
+			Update();
+		}
+
 		system("cls");
+		HighScoreRenwal();
 		Render();
-		Update();
-
-
+		printf("게임 오버\n");
+		printf("다시 하려면 스페이스바를 누르세요. 다른 키 입력 시 종료됩니다.\n");
+		if (_getch() == ' ')
+		{
+			continue;
+		}
+		else
+			return;
 	}
-	system("cls");
-	Render();
-	printf("게임 오버");
 }
 
 void Game::Update()
 {
 	Position PreviousPlayerPosition = GamePlayer.GetPosition();
 	vector<Position> PreviousMonsterPositions;
-	
+
 	for (const Monster& CurrentMonster : Monsters)
 	{
 		PreviousMonsterPositions.push_back(CurrentMonster.GetPosition());
@@ -42,12 +54,14 @@ void Game::Update()
 	{
 		return;
 	}
-	UpdateProjectiles();
+	UpdateProjecTiles();
 	CheckProjectileMonsterCollision();
-
-	for (Monster& CurrentMonster : Monsters)
+	if (TurnCount % 2 == 0)
 	{
-		CurrentMonster.Move();
+		for (Monster& CurrentMonster : Monsters)
+		{
+			CurrentMonster.Move();
+		}
 	}
 	CheckProjectileMonsterCollision();
 
@@ -63,33 +77,17 @@ void Game::Update()
 	}
 
 	TurnCount++;
-	if (TurnCount % 3 == 0)
+	if (TurnCount == 1 || TurnCount % 3 == 1)
 	{
 		SpawnMonster();
 	}
 }
-//void Game::ProcessInput()
-//{
-//	string InputText;
-//	std::getline(std::cin, InputText);				// 한 줄 전체를 하나의 명령으로 검사하기 위해 문자열로 입력받는다.
-//	// "www" 같은 입력이 여러 번의 이동 명령으로 처리되는 것을 방지한다.
-//	if (InputText == "w")
-//		GamePlayer.Move(Direction::Up, GameMap);
-//	else if (InputText == "a")
-//		GamePlayer.Move(Direction::Left, GameMap);
-//	else if (InputText == "s")
-//		GamePlayer.Move(Direction::Down, GameMap);
-//	else if (InputText == "d")
-//		GamePlayer.Move(Direction::Right, GameMap);
-//	else
-//	{
-//		printf("잘못된 입력입니다.\n");
-//	}
-//}
+
 
 void Game::Render()
 {
 	GameMap.PrintMap(GamePlayer.GetPosition(), Monsters, Projectiles);
+	PrintScore();
 }
 
 void Game::SpawnMonster()
@@ -107,7 +105,7 @@ void Game::SpawnMonster()
 		break;
 	case 1:		// 아래쪽 벽
 		SpawnPosition.X = rand() % (GameMap.GetWidth() - 2) + 1;
-		SpawnPosition.Y = GameMap.GetHeight()-1;
+		SpawnPosition.Y = GameMap.GetHeight() - 1;
 		SpawnDirection = Direction::Up;
 		break;
 
@@ -118,7 +116,7 @@ void Game::SpawnMonster()
 		break;
 
 	case 3:		// 오른쪽 벽
-		SpawnPosition.X = GameMap.GetWidth()-1;
+		SpawnPosition.X = GameMap.GetWidth() - 1;
 		SpawnPosition.Y = rand() % (GameMap.GetWidth() - 2) + 1;
 		SpawnDirection = Direction::Left;
 		break;
@@ -126,7 +124,7 @@ void Game::SpawnMonster()
 	Monsters.emplace_back(SpawnPosition, SpawnDirection);
 }
 
-void Game::UpdateProjectiles()
+void Game::UpdateProjecTiles()
 {
 	for (Projectile& CurrentProjectile : Projectiles)
 	{
@@ -176,11 +174,37 @@ void Game::CheckProjectileMonsterCollision()
 			{
 				CurrentMonster.Die();
 				CurrentProjectile.Deactivate();
+				KillCount++;
 				break;
 			}
 		}
 	}
 }
+
+void Game::PrintScore()
+{
+	printf("처치한 몬스터 수 : [%d] \n", KillCount);
+	printf("최고 기록 : [%d]\n", HighScore);
+}
+
+void Game::Reset()
+{
+	IsRunning = true;
+	KillCount = 0;
+	TurnCount = 0;
+	Monsters.clear();
+	Projectiles.clear();
+
+}
+
+void Game::HighScoreRenwal()
+{
+	if (HighScore < KillCount)
+	{
+		HighScore = KillCount;
+	}
+}
+
 
 
 
@@ -214,7 +238,6 @@ bool Game::CheckPlayerMonsterCollision(const Position& PreviousPlayerPosition, c
 			return true;
 		}
 	}
-
 	return false;
 }
 
@@ -310,8 +333,7 @@ void Game::ProcessInput()
 			continue;
 		}
 
-		bool IsSpacePressed =
-			(GetAsyncKeyState(VK_SPACE) & 0x8000) != 0;
+		bool IsSpacePressed = (GetAsyncKeyState(VK_SPACE) & 0x8000) != 0;
 
 		if (IsSpacePressed)
 		{

@@ -1,14 +1,19 @@
 #pragma once
 #include "Position.h"
 #include "Direction.h"
+#include <vector>
+
 class Monster
 {
 private:
 	Position MonsterPosition;
-	Direction MonsterMoveDirection;
+	Position NextPosition;
 	bool IsAlive;
+	bool CanMove = false;
 
 public:
+	Direction MonsterMoveDirection;
+
 	Monster(const Position& InPosition, Direction InDirection);
 	~Monster() = default;
 
@@ -19,5 +24,8 @@ public:
 	void Move();
 	void Die();
 	
+	//void TurnClockWise();
+	//void TurnCounterClockWise();
+	//void CalculateNextPosition();
 };
 

@@ -55,3 +55,46 @@ void Monster::Die()
 {
 	IsAlive = false;
 }
+//void Monster::TurnClockWise()
+//{
+//	switch (MonsterMoveDirection)
+//	{
+//	case Direction::Up:
+//		MonsterMoveDirection = Direction::Right;
+//		break;
+//
+//	case Direction::Right:
+//		MonsterMoveDirection = Direction::Down;
+//		break;
+//
+//	case Direction::Down:
+//		MonsterMoveDirection = Direction::Left;
+//		break;
+//
+//	case Direction::Left:
+//		MonsterMoveDirection = Direction::Up;
+//		break;
+//	}
+//}
+//
+//void Monster::TurnCounterClockWise()
+//{
+//	switch (MonsterMoveDirection)
+//	{
+//	case Direction::Up:
+//		MonsterMoveDirection = Direction::Right;
+//		break;
+//
+//	case Direction::Right:
+//		MonsterMoveDirection = Direction::Down;
+//		break;
+//
+//	case Direction::Down:
+//		MonsterMoveDirection = Direction::Left;
+//		break;
+//
+//	case Direction::Left:
+//		MonsterMoveDirection = Direction::Up;
+//		break;
+//	}
+//}
